@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {review,main} from "./review.mjs";
+test("fixture blocker with missing evidence",async()=>{const r=await main("example");assert.equal(r.verdict,"HOLD");assert.equal(r.rows.length,7);assert.equal(r.rows[0].status,"BLOCKER");assert.ok(r.rows.slice(1).every(x=>x.status==="UNKNOWN"));});
+test("recorded evidence is not verified",()=>{const r=review({scripts:{start:"next start"}},{target:"self-hosted-next-node",buildEvidence:"build log"});assert.equal(r.verdict,"NO VERIFIED RELEASE VERDICT");assert.equal(r.rows[0].status,"RECORDED");assert.equal(r.rows.find(x=>x.check==="Production build").status,"RECORDED");});
+test("does not assume production start on managed target",()=>assert.equal(review({scripts:{start:"next dev"}},{target:"managed"}).rows[0].status,"UNKNOWN"));
+test("non-string input not accepted as evidence",()=>assert.equal(review({}, {buildEvidence:true}).rows.find(x=>x.check==="Production build").status,"UNKNOWN"));

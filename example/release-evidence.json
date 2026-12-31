@@ -1,0 +1,9 @@
+{
+  "target": "self-hosted-next-node",
+  "candidateSha": null,
+  "buildEvidence": null,
+  "testEvidence": null,
+  "stagingEvidence": null,
+  "restoreEvidence": null,
+  "rollbackEvidence": null
+}

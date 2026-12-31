@@ -1,0 +1,9 @@
+{
+  "name": "sample-bookings",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "start": "next dev",
+    "test": "node --test"
+  }
+}
